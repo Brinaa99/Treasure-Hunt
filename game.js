@@ -706,84 +706,115 @@
       ctx.translate(sx, sy);
     }
 
-    // 1. TROPICAL OCEAN BACKGROUND WITH ROLLING SINE WAVES
+    // 1. SUNLIT CARIBBEAN TURQUOISE OCEAN WITH SPARKLING WAVES
     const oceanGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    oceanGrad.addColorStop(0, '#06132b');
-    oceanGrad.addColorStop(0.4, '#093a68');
+    oceanGrad.addColorStop(0, '#38bdf8');
+    oceanGrad.addColorStop(0.45, '#0ea5e9');
     oceanGrad.addColorStop(1, '#0284c7');
     ctx.fillStyle = oceanGrad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Sine Wave Ocean Ripples
-    for (let layer = 0; layer < 4; layer++) {
+    // Sparkling Ocean Wave Crests
+    for (let layer = 0; layer < 5; layer++) {
       ctx.beginPath();
-      const waveY = canvas.height * (0.28 + layer * 0.18);
+      const waveY = canvas.height * (0.14 + layer * 0.19);
       ctx.moveTo(0, waveY);
-      for (let x = 0; x <= canvas.width; x += 30) {
-        const yOffset = Math.sin(x * 0.015 + oceanWavePhase + layer * 1.5) * 6;
+      for (let x = 0; x <= canvas.width; x += 28) {
+        const yOffset = Math.sin(x * 0.018 + oceanWavePhase + layer * 1.4) * 5;
         ctx.lineTo(x, waveY + yOffset);
       }
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.15)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
       ctx.lineWidth = 3;
       ctx.stroke();
     }
 
-    // 2. PIRATE ISLAND SAND ATOLL & SHORELINE SURF
+    // 2. TROPICAL ISLAND SAND ATOLL & FOAMING SHORELINE
     const islandCenterX = canvas.width / 2;
     const islandCenterY = canvas.height * 0.65;
     const islandRadiusX = canvas.width * 0.46;
     const islandRadiusY = canvas.height * 0.35;
 
-    // Foaming Shoreline Surf
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    // Shallow Lagoon Ring
+    ctx.fillStyle = 'rgba(103, 232, 249, 0.45)';
     ctx.beginPath();
-    ctx.ellipse(islandCenterX, islandCenterY, islandRadiusX + 12 + Math.sin(oceanWavePhase * 2) * 4, islandRadiusY + 10, 0, 0, Math.PI * 2);
+    ctx.ellipse(islandCenterX, islandCenterY, islandRadiusX + 26 + Math.sin(oceanWavePhase * 2) * 4, islandRadiusY + 22, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Golden Sand Atoll
-    ctx.fillStyle = '#f59e0b';
+    // Foaming Shoreline Surf
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(islandCenterX, islandCenterY, islandRadiusX + 10 + Math.sin(oceanWavePhase * 2) * 3, islandRadiusY + 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Warm Golden Sand Beach
+    const sandGrad = ctx.createRadialGradient(islandCenterX, islandCenterY - 20, 20, islandCenterX, islandCenterY, islandRadiusX);
+    sandGrad.addColorStop(0, '#fef3c7');
+    sandGrad.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = sandGrad;
     ctx.beginPath();
     ctx.ellipse(islandCenterX, islandCenterY, islandRadiusX, islandRadiusY, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#b45309';
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Lush Island Grass Meadow
-    ctx.fillStyle = '#065f46';
+    // Lush Tropical Island Grass Meadow
+    ctx.fillStyle = '#16a34a';
     ctx.beginPath();
     ctx.ellipse(islandCenterX, islandCenterY, islandRadiusX * 0.86, islandRadiusY * 0.84, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = '#15803d';
+    ctx.lineWidth = 3;
+    ctx.stroke();
 
-    // 3. TROPICAL PALM TREES WITH SWAYING FRONDS
-    const sway = Math.sin(oceanWavePhase * 1.5) * 4;
+    // 3. CURVED TROPICAL PALM TREES WITH FANNING FRONDS & COCONUTS
+    const sway = Math.sin(oceanWavePhase * 1.5) * 5;
+    function drawPalmTree(baseX, baseY, lean) {
+      const topX = baseX + lean * 24 + sway * 0.6;
+      const topY = baseY - 92;
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(baseX, baseY);
+      ctx.quadraticCurveTo(baseX + lean * 18, baseY - 46, topX, topY);
+      ctx.stroke();
 
-    // Left Palm
-    ctx.fillStyle = '#78350f';
-    ctx.fillRect(40, canvas.height * 0.36, 16, 90);
-    // Fronds
-    ctx.fillStyle = '#059669';
-    ctx.beginPath();
-    ctx.ellipse(48 + sway, canvas.height * 0.36, 45, 24, -0.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#10b981';
-    ctx.beginPath();
-    ctx.ellipse(44 - sway, canvas.height * 0.34, 38, 20, 0.3, 0, Math.PI * 2);
-    ctx.fill();
+      // Trunk highlights
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(baseX - 2, baseY);
+      ctx.quadraticCurveTo(baseX + lean * 16, baseY - 46, topX - 2, topY);
+      ctx.stroke();
 
-    // Right Palm
-    ctx.fillStyle = '#78350f';
-    ctx.fillRect(canvas.width - 56, canvas.height * 0.36, 16, 90);
-    ctx.fillStyle = '#059669';
-    ctx.beginPath();
-    ctx.ellipse(canvas.width - 48 - sway, canvas.height * 0.36, 45, 24, 0.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#10b981';
-    ctx.beginPath();
-    ctx.ellipse(canvas.width - 44 + sway, canvas.height * 0.34, 38, 20, -0.3, 0, Math.PI * 2);
-    ctx.fill();
+      // Fanning Palm Fronds
+      const angles = [-2.5, -1.7, -0.8, -0.1, 0.55];
+      angles.forEach((ang, idx) => {
+        ctx.save();
+        ctx.translate(topX, topY);
+        ctx.rotate(ang + sway * 0.015);
+        ctx.fillStyle = idx % 2 === 0 ? '#15803d' : '#22c55e';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(28, -16, 52, 6);
+        ctx.quadraticCurveTo(26, 4, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      });
 
-    // 4. PIRATE TREASURE CHEST AT TOP OF ISLAND
+      // Coconuts
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.arc(topX - 5, topY + 6, 5, 0, Math.PI * 2);
+      ctx.arc(topX + 5, topY + 7, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawPalmTree(54, canvas.height * 0.56, 1);
+    drawPalmTree(canvas.width - 54, canvas.height * 0.56, -1);
+
+        // 4. PIRATE TREASURE CHEST AT TOP OF ISLAND
     const chestX = canvas.width / 2;
     const chestY = canvas.height * 0.21;
     const currentMetrics = calculateCurrentMetrics();
